@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohana Sai Praneetha Nissankararao | Portfolio</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // Lucide React icons as SVG components
+        const Mail = ({ size = 24, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+        );
+        
+        const MapPin = ({ size = 24, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+            </svg>
+        );
+        
+        const Linkedin = ({ size = 24, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+            </svg>
+        );
+        
+        const Github = ({ size = 24, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                <path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+        );
+        
+        const ChevronDown = ({ size = 24, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+            </svg>
+        );
+
+        // Animated Background Component
+        function AnimatedBackground() {
+            const codeSnippets = [
+                'const data = await fetch(api);',
+                'SELECT * FROM users;',
+                'import pandas as pd',
+                'def analyze_data():',
+                'docker build -t app .',
+                'git commit -m "feat"',
+                'npm install react',
+                'AWS Lambda Function',
+                'machine_learning.fit(X, y)',
+                'kubectl apply -f deploy.yaml',
+                'const [state, setState] = useState();',
+                'pip install tensorflow',
+                'SELECT AVG(score) FROM results;',
+                'React.useEffect(() => {});',
+                'FROM node:18-alpine',
+            ];
+
+            return (
+                <div className="fixed inset-0 pointer-events-none overflow-hidden opacity-20">
+                    {/* Animated Grid */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-950 to-cyan-950">
+                        <div className="absolute inset-0" style={{
+                            backgroundImage: 'linear-gradient(rgba(34, 211, 238, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 211, 238, 0.1) 1px, transparent 1px)',
+                            backgroundSize: '50px 50px',
+                            animation: 'gridMove 20s linear infinite'
+                        }}></div>
+                    </div>
+
+                    {/* Floating Code Snippets */}
+                    {codeSnippets.map((snippet, index) => (
+                        <div
+                            key={index}
+                            className="absolute text-cyan-400 font-mono text-sm whitespace-nowrap"
+                            style={{
+                                left: `${Math.random() * 100}%`,
+                                top: `${Math.random() * 100}%`,
+                                animation: `float ${15 + Math.random() * 10}s ease-in-out infinite`,
+                                animationDelay: `${Math.random() * 5}s`,
+                                opacity: 0.3,
+                            }}
+                        >
+                            {snippet}
+                        </div>
+                    ))}
+
+                    {/* Floating Particles */}
+                    {[...Array(20)].map((_, index) => (
+                        <div
+                            key={`particle-${index}`}
+                            className="absolute rounded-full bg-gradient-to-br from-blue-500 to-cyan-400"
+                            style={{
+                                width: `${Math.random() * 6 + 2}px`,
+                                height: `${Math.random() * 6 + 2}px`,
+                                left: `${Math.random() * 100}%`,
+                                top: `${Math.random() * 100}%`,
+                                animation: `particle ${10 + Math.random() * 20}s ease-in-out infinite`,
+                                animationDelay: `${Math.random() * 5}s`,
+                            }}
+                        />
+                    ))}
+
+                    {/* Geometric Shapes */}
+                    {[...Array(5)].map((_, index) => (
+                        <div
+                            key={`shape-${index}`}
+                            className="absolute border-2 border-cyan-400 rounded-lg"
+                            style={{
+                                width: `${50 + Math.random() * 100}px`,
+                                height: `${50 + Math.random() * 100}px`,
+                                left: `${Math.random() * 100}%`,
+                                top: `${Math.random() * 100}%`,
+                                animation: `rotate ${20 + Math.random() * 10}s linear infinite`,
+                                animationDelay: `${Math.random() * 5}s`,
+                                opacity: 0.1,
+                            }}
+                        />
+                    ))}
+                </div>
+            );
+        }
+
+        // Typing Animation Component
+        function TypingAnimation() {
+            const roles = ['Software Development Engineer', 'Full Stack Developer', 'Backend Engineer', 'Problem Solver'];
+            const [currentRole, setCurrentRole] = useState(0);
+            const [displayText, setDisplayText] = useState('');
+            const [isDeleting, setIsDeleting] = useState(false);
+
+            useEffect(() => {
+                const role = roles[currentRole];
+                const timeout = setTimeout(() => {
+                    if (!isDeleting) {
+                        if (displayText.length < role.length) {
+                            setDisplayText(role.substring(0, displayText.length + 1));
+                        } else {
+                            setTimeout(() => setIsDeleting(true), 2000);
+                        }
+                    } else {
+                        if (displayText.length > 0) {
+                            setDisplayText(role.substring(0, displayText.length - 1));
+                        } else {
+                            setIsDeleting(false);
+                            setCurrentRole((prev) => (prev + 1) % roles.length);
+                        }
+                    }
+                }, isDeleting ? 50 : 100);
+
+                return () => clearTimeout(timeout);
+            }, [displayText, isDeleting, currentRole]);
+
+            return (
+                <span>
+                    {displayText}
+                    <span className="animate-pulse">|</span>
+                </span>
+            );
+        }
+
+        // Resume Modal Component
+        function ResumeModal({ isOpen, onClose }) {
+            if (!isOpen) return null;
+
+            return (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-fade-in" onClick={onClose}>
+                    <div className="absolute inset-0 bg-black/70 backdrop-blur-md"></div>
+                    <div 
+                        className="relative bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-cyan-500/30 animate-slide-up"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="sticky top-0 bg-gradient-to-r from-slate-900/95 to-slate-800/95 backdrop-blur-xl p-6 border-b border-cyan-500/20 rounded-t-3xl z-10">
+                            <div className="flex justify-between items-center">
+                                <h2 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">Resume</h2>
+                                <button 
+                                    onClick={onClose}
+                                    className="w-10 h-10 rounded-full bg-slate-700/50 hover:bg-slate-600/50 flex items-center justify-center transition-all hover:scale-110"
+                                >
+                                    <span className="text-2xl text-gray-300">×</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div className="p-8 text-gray-200">
+                            {/* Resume Content */}
+                            <div className="space-y-6">
+                                {/* Header */}
+                                <div className="text-center pb-6 border-b border-cyan-500/20">
+                                    <h1 className="text-4xl font-bold text-cyan-400 mb-2">MOHANA SAI PRANEETHA NISSANKARARAO</h1>
+                                    <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-300">
+                                        <span>📧 nmsaipraneetha@gmail.com</span>
+                                        <span>📍 Austin, TX</span>
+                                        <span>💼 linkedin.com/in/praneethanis</span>
+                                        <span>💻 github.com/nmsaipraneetha</span>
+                                    </div>
+                                </div>
+
+                                {/* Summary */}
+                                <div>
+                                    <h2 className="text-xl font-bold text-cyan-400 mb-3 uppercase tracking-wide">Professional Summary</h2>
+                                    <p className="text-gray-300 leading-relaxed">
+                                        Software Development Engineer with 3+ years at Amazon and Walmart, delivering production systems serving 230M+ customers. 
+                                        Completed MS in Computer Science while working full-time at Amazon. Expert in full-stack development, microservices, and 
+                                        cloud architecture with proven track record of 40% performance improvements and consistent early delivery.
+                                    </p>
+                                </div>
+
+                                {/* Experience */}
+                                <div>
+                                    <h2 className="text-xl font-bold text-cyan-400 mb-3 uppercase tracking-wide">Experience</h2>
+                                    
+                                    <div className="mb-4">
+                                        <div className="flex justify-between items-start mb-2">
+                                            <div>
+                                                <h3 className="font-bold text-lg">Full Stack Software Engineer</h3>
+                                                <p className="text-cyan-400">Walmart</p>
+                                            </div>
+                                            <div className="text-right text-sm">
+                                                <p>Bentonville, AR</p>
+                                                <p className="text-gray-400">Jul 2022 - Jul 2023</p>
+                                            </div>
+                                        </div>
+                                        <ul className="list-disc list-inside space-y-1 text-sm text-gray-300">
+                                            <li>Developed e-commerce features serving 230M+ customers with microservices handling 10K+ requests/second during Black Friday</li>
+                                            <li>Reduced API response times by 40% through database optimization and Redis caching, improving platform-wide UX</li>
+                                            <li>Delivered features 2 weeks ahead of sprint deadlines using React, Node.js, and Spring Boot</li>
+                                            <li>Maintained 99.9% uptime during critical business periods through proactive monitoring and rapid incident resolution</li>
+                                        </ul>
+                                    </div>
+
+                                    <div>
+                                        <div className="flex justify-between items-start mb-2">
+                                            <div>
+                                                <h3 className="font-bold text-lg">Software Development Engineer I</h3>
+                                                <p className="text-cyan-400">Amazon</p>
+                                            </div>
+                                            <div className="text-right text-sm">
+                                                <p>Seattle, WA</p>
+                                                <p className="text-gray-400">Aug 2021 - Jan 2023</p>
+                                            </div>
+                                        </div>
+                                        <ul className="list-disc list-inside space-y-1 text-sm text-gray-300">
+                                            <li>Completed MS in Computer Science while working full-time, delivering production code and earning degree simultaneously</li>
+                                            <li>Built serverless applications using AWS Lambda, DynamoDB, S3 processing 1M+ events daily with 99.95% success rate</li>
+                                            <li>Designed ETL pipelines reducing data processing time from hours to minutes, enabling real-time analytics</li>
+                                            <li>Increased test coverage by 35% and reduced production bugs by 50% through comprehensive testing frameworks</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                {/* Education */}
+                                <div>
+                                    <h2 className="text-xl font-bold text-cyan-400 mb-3 uppercase tracking-wide">Education</h2>
+                                    <div className="space-y-3">
+                                        <div className="flex justify-between">
+                                            <div>
+                                                <h3 className="font-bold">Master of Science in Data Science</h3>
+                                                <p className="text-sm text-gray-400">Lindsey Wilson University</p>
+                                            </div>
+                                            <p className="text-sm text-gray-400">Expected May 2027</p>
+                                        </div>
+                                        <div className="flex justify-between">
+                                            <div>
+                                                <h3 className="font-bold">Master of Science in Computer Science</h3>
+                                                <p className="text-sm text-gray-400">University of Cincinnati</p>
+                                                <p className="text-xs text-cyan-400">Completed while working full-time at Amazon</p>
+                                            </div>
+                                            <p className="text-sm text-gray-400">Graduated Dec 2022</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Skills */}
+                                <div>
+                                    <h2 className="text-xl font-bold text-cyan-400 mb-3 uppercase tracking-wide">Technical Skills</h2>
+                                    <div className="grid grid-cols-2 gap-3 text-sm">
+                                        <div>
+                                            <p className="font-semibold text-cyan-300">Languages:</p>
+                                            <p className="text-gray-300">Java, JavaScript, TypeScript, Python, SQL, C++</p>
+                                        </div>
+                                        <div>
+                                            <p className="font-semibold text-cyan-300">Frontend:</p>
+                                            <p className="text-gray-300">React, Angular, Redux, HTML/CSS</p>
+                                        </div>
+                                        <div>
+                                            <p className="font-semibold text-cyan-300">Backend:</p>
+                                            <p className="text-gray-300">Node.js, Spring Boot, Express.js, Microservices</p>
+                                        </div>
+                                        <div>
+                                            <p className="font-semibold text-cyan-300">Cloud & DevOps:</p>
+                                            <p className="text-gray-300">AWS (Lambda, S3, EC2, DynamoDB), Docker, Kubernetes, CI/CD</p>
+                                        </div>
+                                        <div>
+                                            <p className="font-semibold text-cyan-300">Databases:</p>
+                                            <p className="text-gray-300">MySQL, PostgreSQL, MongoDB, DynamoDB, Redis</p>
+                                        </div>
+                                        <div>
+                                            <p className="font-semibold text-cyan-300">Tools:</p>
+                                            <p className="text-gray-300">Git, JIRA, Kafka, Jenkins, Maven</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="sticky bottom-0 bg-gradient-to-t from-slate-900 to-transparent p-6 text-center">
+                            <a 
+                                href="#" 
+                                download="Praneetha_Resume.pdf"
+                                className="inline-block px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition-all hover:scale-105"
+                            >
+                                📥 Download PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Cover Letter Modal Component
+        function CoverLetterModal({ isOpen, onClose }) {
+            if (!isOpen) return null;
+
+            return (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-fade-in" onClick={onClose}>
+                    <div className="absolute inset-0 bg-black/70 backdrop-blur-md"></div>
+                    <div 
+                        className="relative bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-cyan-500/30 animate-slide-up"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="sticky top-0 bg-gradient-to-r from-slate-900/95 to-slate-800/95 backdrop-blur-xl p-6 border-b border-cyan-500/20 rounded-t-3xl z-10">
+                            <div className="flex justify-between items-center">
+                                <h2 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">Cover Letter</h2>
+                                <button 
+                                    onClick={onClose}
+                                    className="w-10 h-10 rounded-full bg-slate-700/50 hover:bg-slate-600/50 flex items-center justify-center transition-all hover:scale-110"
+                                >
+                                    <span className="text-2xl text-gray-300">×</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div className="p-8 text-gray-200">
+                            <div className="space-y-4">
+                                <div className="text-right text-sm text-gray-400">
+                                    <p>Mohana Sai Praneetha Nissankararao</p>
+                                    <p>Austin, TX</p>
+                                    <p>nmsaipraneetha@gmail.com</p>
+                                    <p>linkedin.com/in/praneethanis</p>
+                                    <p>github.com/nmsaipraneetha</p>
+                                </div>
+
+                                <p className="text-gray-300 mt-6">Dear Hiring Manager,</p>
+
+                                <p className="text-gray-300 leading-relaxed">
+                                    I am a Software Development Engineer with 3+ years of experience building production systems at Amazon and Walmart that 
+                                    serve millions of users daily. My background combines deep technical expertise in full-stack development, cloud architecture, 
+                                    and distributed systems with a proven track record of delivering measurable business impact from day one.
+                                </p>
+
+                                <p className="text-gray-300 leading-relaxed">
+                                    What distinguishes my profile is my ability to excel under pressure while continuously expanding my skillset. At Amazon, 
+                                    I joined as a graduate student and successfully completed my Master's in Computer Science (December 2022) while simultaneously 
+                                    shipping production code and contributing to systems processing 1M+ events daily. This experience taught me to balance multiple 
+                                    priorities, deliver quality work under tight deadlines, and maintain high performance standards in fast-paced environments.
+                                </p>
+
+                                <p className="text-gray-300 leading-relaxed">
+                                    <strong className="text-cyan-400">Technical Expertise & Achievements:</strong><br/>
+                                    At Amazon (Aug 2021 - Jan 2023), I built serverless applications using the full AWS stack—Lambda, DynamoDB, S3, and EC2—achieving 
+                                    99.95% success rates at scale. I designed and deployed ETL data pipelines that reduced processing time from hours to minutes, 
+                                    enabling real-time analytics. Through comprehensive testing frameworks, I increased code coverage by 35% and reduced production 
+                                    bugs by 50%. I also mentored junior engineers and established team best practices that improved code quality across the organization.
+                                </p>
+
+                                <p className="text-gray-300 leading-relaxed">
+                                    At Walmart (Jul 2022 - Jul 2023), I developed critical e-commerce features serving 230M+ customers with direct contributions to 
+                                    multi-million dollar revenue streams. I architected microservices using Node.js and Spring Boot that handled 10K+ requests per second 
+                                    during Black Friday peak traffic. Through database query optimization and Redis caching implementation, I reduced API response times 
+                                    by 40%, significantly improving platform-wide user experience. I consistently delivered features 2 weeks ahead of sprint deadlines 
+                                    and maintained 99.9% uptime during critical business periods.
+                                </p>
+
+                                <p className="text-gray-300 leading-relaxed">
+                                    <strong className="text-cyan-400">Technical Stack & Skills:</strong><br/>
+                                    I am proficient in Java, JavaScript/TypeScript, Python, and C++, with extensive experience in React, Angular, Node.js, and Spring Boot. 
+                                    My cloud expertise includes comprehensive AWS services (Lambda, EC2, S3, DynamoDB), Docker, Kubernetes, and CI/CD pipelines. I have 
+                                    deep knowledge of microservices architecture, system design patterns, RESTful APIs, and both SQL (MySQL, PostgreSQL) and NoSQL 
+                                    (MongoDB, DynamoDB, Redis) databases. I excel at writing clean, maintainable code with comprehensive test coverage and actively 
+                                    participate in code reviews to maintain high quality standards.
+                                </p>
+
+                                <p className="text-gray-300 leading-relaxed">
+                                    Beyond technical skills, I bring strong collaboration abilities, having worked effectively with cross-functional teams including 
+                                    product managers, designers, and fellow engineers in Agile/Scrum environments. I thrive on solving complex technical challenges, 
+                                    taking ownership of features from design through production deployment, and continuously learning new technologies to stay at the 
+                                    forefront of software engineering practices.
+                                </p>
+
+                                <p className="text-gray-300 leading-relaxed">
+                                    I am currently expanding my expertise through a second Master's degree while actively seeking Software Engineering opportunities 
+                                    where I can contribute immediately and grow alongside exceptional engineering teams. My track record demonstrates that I can 
+                                    understand complex codebases quickly, ship quality code from day one, and deliver consistent value in challenging, high-scale 
+                                    environments.
+                                </p>
+
+                                <p className="text-gray-300 leading-relaxed">
+                                    I would welcome the opportunity to discuss how my background in full-stack development, microservices architecture, cloud 
+                                    technologies, and proven ability to deliver production systems at scale can contribute to your team's success. Thank you for 
+                                    considering my application.
+                                </p>
+
+                                <div className="mt-6">
+                                    <p className="text-gray-300">Sincerely,</p>
+                                    <p className="text-cyan-400 font-semibold mt-2">Mohana Sai Praneetha Nissankararao</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="sticky bottom-0 bg-gradient-to-t from-slate-900 to-transparent p-6 text-center">
+                            <a 
+                                href="#" 
+                                download="Praneetha_CoverLetter.pdf"
+                                className="inline-block px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition-all hover:scale-105"
+                            >
+                                📥 Download PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function Portfolio() {
+            const [activeSection, setActiveSection] = useState('home');
+            const [isScrolled, setIsScrolled] = useState(false);
+            const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+            const [scrollProgress, setScrollProgress] = useState(0);
+            const [showResumeModal, setShowResumeModal] = useState(false);
+            const [showCoverLetterModal, setShowCoverLetterModal] = useState(false);
+
+            useEffect(() => {
+                // Scroll reveal animations
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -100px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('reveal-visible');
+                        }
+                    });
+                }, observerOptions);
+
+                // Observe all sections and cards
+                document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+                const handleScroll = () => {
+                    setIsScrolled(window.scrollY > 50);
+                    
+                    // Calculate scroll progress
+                    const windowHeight = window.innerHeight;
+                    const documentHeight = document.documentElement.scrollHeight;
+                    const scrollTop = window.scrollY;
+                    const progress = (scrollTop / (documentHeight - windowHeight)) * 100;
+                    setScrollProgress(progress);
+                    
+                    const sections = ['home', 'about', 'experience', 'skills', 'education', 'contact'];
+                    const current = sections.find(section => {
+                        const element = document.getElementById(section);
+                        if (element) {
+                            const rect = element.getBoundingClientRect();
+                            return rect.top <= 100 && rect.bottom >= 100;
+                        }
+                        return false;
+                    });
+                    if (current) setActiveSection(current);
+                };
+
+                const handleMouseMove = (e) => {
+                    setMousePosition({ x: e.clientX, y: e.clientY });
+                };
+
+                window.addEventListener('scroll', handleScroll);
+                window.addEventListener('mousemove', handleMouseMove);
+                return () => {
+                    window.removeEventListener('scroll', handleScroll);
+                    window.removeEventListener('mousemove', handleMouseMove);
+                    observer.disconnect();
+                };
+            }, []);
+
+            const scrollToSection = (id) => {
+                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+            };
+
+            const skills = {
+                'Languages': ['Java', 'JavaScript', 'TypeScript', 'Python', 'SQL', 'C++'],
+                'Frontend': ['React', 'Angular', 'HTML/CSS', 'Redux', 'Material-UI', 'Tailwind CSS'],
+                'Backend': ['Node.js', 'Spring Boot', 'Express.js', 'REST APIs', 'GraphQL', 'Microservices'],
+                'System Design & Testing': ['System Architecture', 'Unit Testing', 'Integration Testing', 'Design Patterns', 'Agile/Scrum', 'Code Review'],
+                'Cloud & DevOps': ['AWS (EC2, S3, Lambda, DynamoDB)', 'Docker', 'Kubernetes', 'Jenkins', 'CI/CD'],
+                'Databases': ['MySQL', 'PostgreSQL', 'MongoDB', 'DynamoDB', 'Redis'],
+                'Tools': ['Git', 'JIRA', 'Kafka', 'Splunk', 'Postman', 'Maven/Gradle']
+            };
+
+            const experiences = [
+                {
+                    title: 'Full Stack Software Engineer',
+                    company: 'Walmart',
+                    location: 'Bentonville, AR',
+                    period: 'Jul 2022 - Jul 2023',
+                    achievements: [
+                        'Developed critical e-commerce features serving 230M+ customers, directly contributing to multi-million dollar revenue streams',
+                        'Architected microservices using Node.js and Spring Boot that handled 10K+ requests/second during Black Friday peak traffic',
+                        'Reduced API response times by 40% through database query optimization and Redis caching, improving user experience across the platform',
+                        'Owned end-to-end feature development from design to production deployment, consistently delivering 2 weeks ahead of sprint deadlines',
+                        'Maintained 99.9% uptime through proactive monitoring, rapid incident resolution, and on-call rotation during critical business periods'
+                    ]
+                },
+                {
+                    title: 'Software Development Engineer I',
+                    company: 'Amazon',
+                    location: 'Seattle, WA',
+                    period: 'Aug 2021 - Jan 2023',
+                    achievements: [
+                        '🎓 Completed Master\'s in Computer Science while working full-time—shipped production code and earned my degree simultaneously',
+                        'Built serverless applications using AWS Lambda, DynamoDB, and S3 processing 1M+ events daily with 99.95% success rate',
+                        'Designed and deployed ETL data pipelines that reduced data processing time from hours to minutes, enabling real-time analytics',
+                        'Increased automated test coverage by 35% and reduced production bugs by 50% through comprehensive testing frameworks',
+                        'Mentored 3 junior engineers and led code reviews, establishing team best practices that improved code quality across the organization'
+                    ]
+                }
+            ];
+
+            const education = [
+                {
+                    degree: 'Master of Science in Data Science',
+                    school: 'Lindsey Wilson University',
+                    location: 'Columbia, KY',
+                    period: 'Expected May 2027',
+                    details: 'Expanding technical expertise in advanced programming and system design while actively pursuing Software Engineering opportunities'
+                },
+                {
+                    degree: 'Master of Science in Computer Science',
+                    school: 'University of Cincinnati',
+                    location: 'Cincinnati, OH',
+                    period: 'Graduated Dec 2022',
+                    details: 'Completed degree while working full-time at Amazon • Focus: Software Engineering, Distributed Systems, Algorithms, Cloud Architecture'
+                }
+            ];
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-950 via-cyan-950 to-blue-950 relative">
+                    {/* Resume Modal */}
+                    <ResumeModal isOpen={showResumeModal} onClose={() => setShowResumeModal(false)} />
+                    
+                    {/* Cover Letter Modal */}
+                    <CoverLetterModal isOpen={showCoverLetterModal} onClose={() => setShowCoverLetterModal(false)} />
+                    
+                    {/* Scroll Progress Bar */}
+                    <div className="fixed top-0 left-0 right-0 h-1 bg-slate-800 z-50">
+                        <div 
+                            className="h-full bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 transition-all duration-300"
+                            style={{ width: `${scrollProgress}%` }}
+                        ></div>
+                    </div>
+                    
+                    {/* Animated Background */}
+                    <AnimatedBackground />
+                    
+                    {/* Cursor Glow Effect */}
+                    <div
+                        className="fixed pointer-events-none z-40"
+                        style={{
+                            left: `${mousePosition.x}px`,
+                            top: `${mousePosition.y}px`,
+                            transform: 'translate(-50%, -50%)',
+                        }}
+                    >
+                        <div className="w-64 h-64 bg-cyan-500 rounded-full filter blur-3xl opacity-20"></div>
+                    </div>
+                    
+                    {/* Floating Action Buttons - Simple & Clean */}
+                    <div className="fixed right-8 bottom-8 z-50 flex flex-col gap-4">
+                        <button
+                            onClick={() => setShowResumeModal(true)}
+                            className="bg-slate-800/90 backdrop-blur-xl border border-cyan-400/50 rounded-2xl px-6 py-4 hover:scale-105 transition-all duration-300 shadow-xl"
+                        >
+                            <div className="flex items-center gap-3">
+                                <span className="text-2xl">📄</span>
+                                <div className="flex flex-col items-start">
+                                    <span className="font-semibold text-cyan-300">View Resume</span>
+                                    <span className="text-xs text-cyan-400/70">Updated Jan 2025</span>
+                                </div>
+                            </div>
+                        </button>
+                        
+                        <button
+                            onClick={() => setShowCoverLetterModal(true)}
+                            className="bg-slate-800/90 backdrop-blur-xl border border-blue-400/50 rounded-2xl px-6 py-4 hover:scale-105 transition-all duration-300 shadow-xl"
+                        >
+                            <div className="flex items-center gap-3">
+                                <span className="text-2xl">✉️</span>
+                                <div className="flex flex-col items-start">
+                                    <span className="font-semibold text-blue-300">Cover Letter</span>
+                                    <span className="text-xs text-blue-400/70">Updated Jan 2025</span>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    {/* Navigation */}
+                    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+                        isScrolled ? 'bg-slate-900/80 backdrop-blur-md shadow-lg shadow-purple-500/20' : 'bg-transparent'
+                    }`}>
+                        <div className="max-w-6xl mx-auto px-6 py-4">
+                            <div className="flex justify-between items-center">
+                                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+                                    NMSP
+                                </h1>
+                                <div className="hidden md:flex space-x-8">
+                                    {['home', 'about', 'experience', 'skills', 'education', 'contact'].map((section) => (
+                                        <button
+                                            key={section}
+                                            onClick={() => scrollToSection(section)}
+                                            className={`capitalize transition-colors ${
+                                                activeSection === section
+                                                    ? 'text-cyan-400 font-semibold'
+                                                    : 'text-gray-300 hover:text-cyan-400'
+                                            }`}
+                                        >
+                                            {section}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section id="home" className="min-h-screen flex items-center justify-center px-6 pt-20">
+                        <div className="text-center max-w-4xl">
+                            <div className="mb-6 animate-fade-in">
+                                <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-white text-4xl font-bold shadow-2xl animate-pulse-slow">
+                                    NM
+                                </div>
+                            </div>
+                            <h1 className="text-5xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent animate-fade-in-up">
+                                Mohana Sai Praneetha Nissankararao
+                            </h1>
+                            <div className="flex justify-center items-center gap-3 mb-6 animate-fade-in-up-delay">
+                                <span className="px-4 py-1.5 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-400/50 rounded-full text-sm font-semibold text-cyan-300">
+                                    Former Amazon SDE
+                                </span>
+                                <span className="text-cyan-400">•</span>
+                                <span className="px-4 py-1.5 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-400/50 rounded-full text-sm font-semibold text-cyan-300">
+                                    Walmart Engineer
+                                </span>
+                            </div>
+                            <p className="text-xl md:text-2xl text-gray-200 mb-8 animate-fade-in-up-delay h-8">
+                                <TypingAnimation />
+                            </p>
+                            <div className="flex flex-wrap justify-center gap-4 mb-8 animate-fade-in-up-delay-2">
+                                <span className="px-4 py-2 bg-slate-800/80 backdrop-blur-sm rounded-full shadow-md text-gray-200 border border-cyan-500/30">
+                                    React • Node.js • Java
+                                </span>
+                                <span className="px-4 py-2 bg-slate-800/80 backdrop-blur-sm rounded-full shadow-md text-gray-200 border border-cyan-500/30">
+                                    AWS • Microservices • Docker
+                                </span>
+                                <span className="px-4 py-2 bg-slate-800/80 backdrop-blur-sm rounded-full shadow-md text-gray-200 border border-cyan-500/30">
+                                    Full Stack Development
+                                </span>
+                            </div>
+                            
+                            {/* Document CTAs */}
+                            <div className="flex flex-wrap justify-center gap-4 mt-8 mb-8">
+                                <button
+                                    onClick={() => setShowResumeModal(true)}
+                                    className="bg-slate-800/90 backdrop-blur-xl border border-cyan-400/50 rounded-2xl px-8 py-4 hover:scale-105 transition-all duration-300 shadow-xl"
+                                >
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-xl">📄</span>
+                                        <div className="flex flex-col items-start">
+                                            <span className="font-semibold text-cyan-300">View Resume</span>
+                                            <span className="text-xs text-cyan-400/70">Updated January 2025</span>
+                                        </div>
+                                    </div>
+                                </button>
+                                
+                                <button
+                                    onClick={() => setShowCoverLetterModal(true)}
+                                    className="bg-slate-800/90 backdrop-blur-xl border border-blue-400/50 rounded-2xl px-8 py-4 hover:scale-105 transition-all duration-300 shadow-xl"
+                                >
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-xl">✉️</span>
+                                        <div className="flex flex-col items-start">
+                                            <span className="font-semibold text-blue-300">Cover Letter</span>
+                                            <span className="text-xs text-blue-400/70">Updated January 2025</span>
+                                        </div>
+                                    </div>
+                                </button>
+                            </div>
+                            
+                            <button
+                                onClick={() => scrollToSection('about')}
+                                className="animate-bounce mt-8 text-cyan-400 hover:text-cyan-400"
+                            >
+                                <ChevronDown size={40} />
+                            </button>
+                        </div>
+                    </section>
+
+                    {/* Impact Highlights Section */}
+                    <section className="py-16 px-6 bg-slate-800/30 reveal">
+                        <div className="max-w-6xl mx-auto">
+                            <h2 className="text-3xl font-bold mb-10 text-center bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                                Impact at a Glance
+                            </h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                <div className="bg-gradient-to-br from-slate-800/90 to-slate-900/90 backdrop-blur-sm rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-all duration-300 hover:scale-105 border border-cyan-500/20">
+                                    <div className="text-4xl font-bold text-cyan-400 mb-2">3+</div>
+                                    <div className="text-lg text-gray-200 font-semibold mb-1">Years at Top Tech</div>
+                                    <div className="text-sm text-gray-400">Amazon & Walmart</div>
+                                </div>
+                                <div className="bg-gradient-to-br from-slate-800/90 to-slate-900/90 backdrop-blur-sm rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-all duration-300 hover:scale-105 border border-cyan-500/20">
+                                    <div className="text-4xl font-bold text-cyan-400 mb-2">40%</div>
+                                    <div className="text-lg text-gray-200 font-semibold mb-1">Performance Boost</div>
+                                    <div className="text-sm text-gray-400">API response time reduction</div>
+                                </div>
+                                <div className="bg-gradient-to-br from-slate-800/90 to-slate-900/90 backdrop-blur-sm rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-all duration-300 hover:scale-105 border border-cyan-500/20">
+                                    <div className="text-4xl font-bold text-cyan-400 mb-2">Millions</div>
+                                    <div className="text-lg text-gray-200 font-semibold mb-1">Users Served Daily</div>
+                                    <div className="text-sm text-gray-400">Production systems at scale</div>
+                                </div>
+                                <div className="bg-gradient-to-br from-slate-800/90 to-slate-900/90 backdrop-blur-sm rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-all duration-300 hover:scale-105 border border-cyan-500/20">
+                                    <div className="text-4xl font-bold text-cyan-400 mb-2">99.9%</div>
+                                    <div className="text-lg text-gray-200 font-semibold mb-1">Uptime Achieved</div>
+                                    <div className="text-sm text-gray-400">During peak traffic periods</div>
+                                </div>
+                            </div>
+                            
+                            <div className="mt-8 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border-l-4 border-cyan-400 rounded-r-lg p-6">
+                                <p className="text-lg text-gray-200 font-semibold mb-2">
+                                    <span className="text-cyan-400">⚡ Fast Impact:</span> Delivered production-ready features within first 2 weeks at both Amazon and Walmart
+                                </p>
+                                <p className="text-gray-300">
+                                    I don't need months to ramp up. My track record shows I can understand complex codebases quickly, ship quality code immediately, 
+                                    and start delivering value from day one.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* About Section */}
+                    <section id="about" className="py-20 px-6 reveal">
+                        <div className="max-w-4xl mx-auto">
+                            <h2 className="text-4xl font-bold mb-8 text-gray-100">About Me</h2>
+                            <div className="bg-slate-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-8 md:p-12 hover:shadow-2xl transition-all duration-300 hover:scale-105 group">
+                                <p className="text-lg text-gray-300 leading-relaxed mb-6">
+                                    I'm a Software Development Engineer who built production systems serving <span className="text-cyan-400 font-semibold">millions of users daily</span> 
+                                    at Amazon and Walmart. What makes me different? I <span className="text-cyan-400 font-semibold">delivered measurable business impact from day one</span>—cutting 
+                                    API response times by 40%, boosting code coverage by 35%, and improving mobile app performance by 25%—while simultaneously earning my Master's 
+                                    in Computer Science. I joined Amazon as a graduate student and proved I could ship high-quality code to production while mastering advanced 
+                                    computer science concepts.
+                                </p>
+                                <p className="text-lg text-gray-300 leading-relaxed mb-6">
+                                    At Amazon, I architected and deployed <span className="text-cyan-400 font-semibold">cloud-native applications</span> using the full AWS stack—Lambda, 
+                                    DynamoDB, S3, EC2—and built <span className="text-cyan-400 font-semibold">scalable data pipelines</span> processing terabytes of data. At Walmart, 
+                                    I led the development of microservices with React and Spring Boot that handle <span className="text-cyan-400 font-semibold">peak traffic during Black Friday</span>, 
+                                    maintained 99.9% uptime during critical business periods, and mentored team members on best practices. I don't just write code—I solve complex 
+                                    distributed systems problems that directly impact revenue and customer experience.
+                                </p>
+                                <p className="text-lg text-gray-300 leading-relaxed">
+                                    I'm currently expanding my expertise through a second Master's degree and am <span className="text-cyan-400 font-semibold">actively seeking 
+                                    Software Engineering opportunities</span> where I can tackle challenging technical problems at scale. My track record shows I can contribute 
+                                    immediately: I've shipped features from design to production in weeks, not months, debugged critical production issues under pressure, and 
+                                    consistently delivered ahead of sprint commitments. Let's build something extraordinary together.
+                                </p>
+                                <div className="mt-8 flex flex-wrap gap-4">
+                                    <div className="flex items-center gap-2 text-gray-300">
+                                        <MapPin size={20} className="text-cyan-400" />
+                                        <span>Austin, TX</span>
+                                    </div>
+                                    <div className="flex items-center gap-2 text-gray-300">
+                                        <Mail size={20} className="text-cyan-400" />
+                                        <span>Available immediately for full-time roles</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Experience Section */}
+                    <section id="experience" className="py-20 px-6 bg-slate-800/30 reveal">
+                        <div className="max-w-4xl mx-auto">
+                            <h2 className="text-4xl font-bold mb-12 text-gray-100">Experience</h2>
+                            <div className="space-y-8">
+                                {experiences.map((exp, index) => (
+                                    <div key={index} className="bg-slate-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:border-2 hover:border-cyan-300 group">
+                                        <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                                            <div>
+                                                <h3 className="text-2xl font-bold text-gray-100 mb-2 group-hover:text-cyan-400 transition-colors">{exp.title}</h3>
+                                                <p className="text-xl text-cyan-400 font-semibold">{exp.company}</p>
+                                            </div>
+                                            <div className="text-gray-600 md:text-right mt-2 md:mt-0">
+                                                <p>{exp.location}</p>
+                                                <p className="font-semibold">{exp.period}</p>
+                                            </div>
+                                        </div>
+                                        <ul className="space-y-3 mt-6">
+                                            {exp.achievements.map((achievement, idx) => (
+                                                <li key={idx} className="flex items-start gap-3 group-hover:translate-x-2 transition-transform duration-300">
+                                                    <span className="text-cyan-400 mt-1">▹</span>
+                                                    <span className="text-gray-300">{achievement}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Skills Section */}
+                    <section id="skills" className="py-20 px-6 reveal">
+                        <div className="max-w-6xl mx-auto">
+                            <h2 className="text-4xl font-bold mb-12 text-gray-100 text-center">Skills & Technologies</h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {Object.entries(skills).map(([category, items]) => (
+                                    <div key={category} className="bg-slate-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-all duration-300 hover:scale-105 group">
+                                        <h3 className="text-xl font-bold text-cyan-400 mb-4 group-hover:text-cyan-400 transition-colors">{category}</h3>
+                                        <div className="flex flex-wrap gap-2">
+                                            {items.map((skill) => (
+                                                <span
+                                                    key={skill}
+                                                    className="px-3 py-1 bg-gradient-to-r from-blue-950 to-cyan-950 rounded-full text-sm text-gray-300 border border-cyan-200 hover:border-cyan-400 hover:scale-110 transition-all duration-200 cursor-default"
+                                                >
+                                                    {skill}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Education Section */}
+                    <section id="education" className="py-20 px-6 bg-slate-800/30 reveal">
+                        <div className="max-w-4xl mx-auto">
+                            <h2 className="text-4xl font-bold mb-12 text-gray-100">Education</h2>
+                            <div className="space-y-6">
+                                {education.map((edu, index) => (
+                                    <div key={index} className="bg-slate-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:border-2 hover:border-cyan-300 group">
+                                        <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                                            <div>
+                                                <h3 className="text-2xl font-bold text-gray-100 mb-2 group-hover:text-cyan-400 transition-colors">{edu.degree}</h3>
+                                                <p className="text-xl text-cyan-400 font-semibold">{edu.school}</p>
+                                            </div>
+                                            <div className="text-gray-600 md:text-right mt-2 md:mt-0">
+                                                <p>{edu.location}</p>
+                                                <p className="font-semibold">{edu.period}</p>
+                                            </div>
+                                        </div>
+                                        <p className="text-gray-300 mt-4">{edu.details}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Contact Section */}
+                    <section id="contact" className="py-20 px-6 reveal">
+                        <div className="max-w-4xl mx-auto text-center">
+                            <h2 className="text-4xl font-bold mb-8 text-gray-100">Let's Build Something Great</h2>
+                            <p className="text-xl text-gray-300 mb-12">
+                                I'm actively seeking Software Engineering opportunities where I can make immediate impact. 
+                                If you need someone who ships fast, solves complex problems, and delivers measurable results—let's talk.
+                            </p>
+                            <div className="bg-slate-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-8 md:p-12 hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                                <div className="flex flex-col md:flex-row justify-center gap-8">
+                                    <a
+                                        href="mailto:nmsaipraneetha@gmail.com"
+                                        className="flex items-center gap-3 text-lg text-gray-300 hover:text-cyan-400 transition-colors"
+                                    >
+                                        <Mail className="text-cyan-400" size={24} />
+                                        <span>nmsaipraneetha@gmail.com</span>
+                                    </a>
+                                    <a
+                                        href="https://www.linkedin.com/in/praneethanis/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center gap-3 text-lg text-gray-300 hover:text-cyan-400 transition-colors"
+                                    >
+                                        <Linkedin className="text-cyan-400" size={24} />
+                                        <span>LinkedIn</span>
+                                    </a>
+                                    <a
+                                        href="https://github.com/nmsaipraneetha"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center gap-3 text-lg text-gray-300 hover:text-cyan-400 transition-colors"
+                                    >
+                                        <Github className="text-cyan-400" size={24} />
+                                        <span>GitHub</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="bg-gray-900 text-white py-8 px-6">
+                        <div className="max-w-4xl mx-auto text-center">
+                            <p className="text-gray-400">
+                                © 2026 Mohana Sai Praneetha Nissankararao. Built with React & Tailwind CSS.
+                            </p>
+                        </div>
+                    </footer>
+
+                    <style>{`
+                        @keyframes fade-in {
+                            from { opacity: 0; }
+                            to { opacity: 1; }
+                        }
+                        
+                        @keyframes fade-in-up {
+                            from {
+                                opacity: 0;
+                                transform: translateY(20px);
+                            }
+                            to {
+                                opacity: 1;
+                                transform: translateY(0);
+                            }
+                        }
+                        
+                        @keyframes float {
+                            0%, 100% {
+                                transform: translate(0, 0) rotate(0deg);
+                                opacity: 0.3;
+                            }
+                            25% {
+                                transform: translate(100px, -50px) rotate(5deg);
+                                opacity: 0.5;
+                            }
+                            50% {
+                                transform: translate(50px, -100px) rotate(-5deg);
+                                opacity: 0.3;
+                            }
+                            75% {
+                                transform: translate(-50px, -50px) rotate(3deg);
+                                opacity: 0.5;
+                            }
+                        }
+                        
+                        @keyframes particle {
+                            0%, 100% {
+                                transform: translate(0, 0);
+                                opacity: 0.2;
+                            }
+                            25% {
+                                transform: translate(50px, -100px);
+                                opacity: 0.5;
+                            }
+                            50% {
+                                transform: translate(-50px, -200px);
+                                opacity: 0.3;
+                            }
+                            75% {
+                                transform: translate(100px, -150px);
+                                opacity: 0.5;
+                            }
+                        }
+                        
+                        @keyframes rotate {
+                            from {
+                                transform: rotate(0deg);
+                            }
+                            to {
+                                transform: rotate(360deg);
+                            }
+                        }
+                        
+                        @keyframes gridMove {
+                            0% {
+                                transform: translate(0, 0);
+                            }
+                            100% {
+                                transform: translate(50px, 50px);
+                            }
+                        }
+                        
+                        @keyframes pulse-slow {
+                            0%, 100% {
+                                box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7);
+                            }
+                            50% {
+                                box-shadow: 0 0 0 20px rgba(34, 211, 238, 0);
+                            }
+                        }
+                        
+                        .animate-fade-in {
+                            animation: fade-in 1s ease-out;
+                        }
+                        
+                        .animate-fade-in-up {
+                            animation: fade-in-up 1s ease-out;
+                        }
+                        
+                        .animate-fade-in-up-delay {
+                            animation: fade-in-up 1s ease-out 0.2s both;
+                        }
+                        
+                        .animate-fade-in-up-delay-2 {
+                            animation: fade-in-up 1s ease-out 0.4s both;
+                        }
+                        
+                        .animate-pulse-slow {
+                            animation: pulse-slow 2s ease-in-out infinite;
+                        }
+                        
+                        /* Scroll Reveal Animations */
+                        .reveal {
+                            opacity: 0;
+                            transform: translateY(50px);
+                            transition: all 0.8s ease;
+                        }
+                        
+                        .reveal-visible {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                        
+                        /* Modal Animations */
+                        @keyframes slide-up {
+                            from {
+                                opacity: 0;
+                                transform: translateY(50px);
+                            }
+                            to {
+                                opacity: 1;
+                                transform: translateY(0);
+                            }
+                        }
+                        
+                        .animate-slide-up {
+                            animation: slide-up 0.3s ease;
+                        }
+                    `}</style>
+                </div>
+            );
+        }
+
+        // Render the app
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<Portfolio />);
+    </script>
+</body>
+</html>
